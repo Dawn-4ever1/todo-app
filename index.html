@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&#x5F85;&#x529E;&#x4E8B;&#x9879;</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Todo Console</p>
+      <h1>&#x4ECA;&#x65E5;&#x5F85;&#x529E;</h1>
+      <p class="hero-clock" id="hero-clock" aria-live="polite"></p>
+    </section>
+
+    <section class="content-layout">
+      <section class="panel todo-panel">
+        <form class="composer" id="todo-form">
+          <label class="sr-only" for="todo-input">&#x8F93;&#x5165;&#x5F85;&#x529E;&#x4E8B;&#x9879;</label>
+          <input id="todo-input" type="text" name="todo" placeholder="&#x4F8B;&#x5982;&#xFF1A;&#x6574;&#x7406;&#x5468;&#x62A5;&#x3001;&#x56DE;&#x5BA2;&#x6237;&#x6D88;&#x606F;&#x3001;&#x5B8C;&#x6210;&#x9700;&#x6C42;&#x8BC4;&#x5BA1;" maxlength="120" autocomplete="off" required>
+          <label class="sr-only" for="todo-date">&#x9009;&#x62E9;&#x65E5;&#x671F;</label>
+          <input class="composer-date" id="todo-date" type="date" name="date" required>
+          <button type="submit">&#x6DFB;&#x52A0;&#x4EFB;&#x52A1;</button>
+        </form>
+
+        <div class="toolbar">
+          <div class="filters" role="tablist" aria-label="&#x4EFB;&#x52A1;&#x7B5B;&#x9009;">
+            <button class="filter is-active" type="button" data-filter="all">&#x5168;&#x90E8;</button>
+            <button class="filter" type="button" data-filter="active">&#x672A;&#x5B8C;&#x6210;</button>
+            <button class="filter" type="button" data-filter="completed">&#x5DF2;&#x5B8C;&#x6210;</button>
+          </div>
+          <button class="ghost-button" id="clear-completed" type="button">&#x6E05;&#x9664;&#x5DF2;&#x5B8C;&#x6210;</button>
+        </div>
+
+        <div class="summary" id="summary">0 &#x4E2A;&#x4EFB;&#x52A1;</div>
+
+        <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+      </section>
+
+      <aside class="panel calendar-panel" aria-labelledby="calendar-title">
+        <div class="calendar-header">
+          <div>
+            <p class="calendar-eyebrow" id="calendar-title">&#x65E5;&#x5386;&#x89C6;&#x56FE;</p>
+            <p class="calendar-month" id="calendar-month"></p>
+          </div>
+          <div class="calendar-nav">
+            <button class="calendar-button" id="calendar-prev" type="button" aria-label="&#x4E0A;&#x4E00;&#x4E2A;&#x6708;">&#x2039;</button>
+            <button class="calendar-button" id="calendar-next" type="button" aria-label="&#x4E0B;&#x4E00;&#x4E2A;&#x6708;">&#x203A;</button>
+          </div>
+        </div>
+        <p class="calendar-hint">&#x70B9;&#x51FB;&#x65E5;&#x671F;&#x53EF;&#x5207;&#x6362;&#x5F53;&#x65E5;&#x5F85;&#x529E;&#xFF0C;&#x5361;&#x7247;&#x663E;&#x793A;&#x5B8C;&#x6210;/&#x603B;&#x6570;&#x3002;</p>
+        <div class="calendar-weekdays" id="calendar-weekdays" aria-hidden="true"></div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </aside>
+    </section>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <div class="todo-main">
+          <label class="todo-toggle-wrap">
+            <input class="todo-toggle" type="checkbox">
+            <span class="checkmark"></span>
+          </label>
+          <div class="todo-content">
+            <button class="todo-text-button" type="button">
+              <span class="todo-text"></span>
+            </button>
+            <p class="todo-meta"></p>
+            <input class="todo-edit-input" type="text" maxlength="120">
+          </div>
+        </div>
+        <div class="todo-actions">
+          <button class="edit-button" type="button" aria-label="&#x7F16;&#x8F91;&#x4EFB;&#x52A1;">&#x7F16;&#x8F91;</button>
+          <button class="delete-button" type="button" aria-label="&#x5220;&#x9664;&#x4EFB;&#x52A1;">&#x5220;&#x9664;</button>
+        </div>
+      </li>
+    </template>
+
+    <p class="site-note">
+      这是一个公开可访问的静态页面，但待办数据只保存在当前浏览器，不会自动同步到其他设备或其他访客。
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
