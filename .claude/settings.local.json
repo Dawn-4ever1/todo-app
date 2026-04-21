@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/tmp/**)",
+      "Bash(unzip -o \"E:/飞书下载/todo-app.zip\" -d todo-app-new)"
+    ]
+  }
+}

@@ -20,11 +20,17 @@
     <section class="content-layout">
       <section class="panel todo-panel">
         <form class="composer" id="todo-form">
-          <label class="sr-only" for="todo-input">&#x8F93;&#x5165;&#x5F85;&#x529E;&#x4E8B;&#x9879;</label>
-          <input id="todo-input" type="text" name="todo" placeholder="&#x4F8B;&#x5982;&#xFF1A;&#x6574;&#x7406;&#x5468;&#x62A5;&#x3001;&#x56DE;&#x5BA2;&#x6237;&#x6D88;&#x606F;&#x3001;&#x5B8C;&#x6210;&#x9700;&#x6C42;&#x8BC4;&#x5BA1;" maxlength="120" autocomplete="off" required>
-          <label class="sr-only" for="todo-date">&#x9009;&#x62E9;&#x65E5;&#x671F;</label>
-          <input class="composer-date" id="todo-date" type="date" name="date" required>
-          <button type="submit">&#x6DFB;&#x52A0;&#x4EFB;&#x52A1;</button>
+          <div class="composer-field composer-text-field">
+            <label class="composer-label" for="todo-input">&#x5F85;&#x529E;&#x5185;&#x5BB9;</label>
+            <textarea id="todo-input" name="todo" rows="2" placeholder="&#x4F8B;&#x5982;&#xFF1A;&#x6574;&#x7406;&#x5468;&#x62A5;&#x3001;&#x56DE;&#x5BA2;&#x6237;&#x6D88;&#x606F;&#x3001;&#x5B8C;&#x6210;&#x9700;&#x6C42;&#x8BC4;&#x5BA1;" maxlength="120" autocomplete="off" required></textarea>
+          </div>
+          <div class="composer-row">
+            <div class="composer-field composer-date-field">
+              <label class="composer-label" for="todo-date">&#x65E5;&#x671F;</label>
+              <input class="composer-date" id="todo-date" type="date" name="date" required>
+            </div>
+            <button type="submit">&#x6DFB;&#x52A0;&#x4EFB;&#x52A1;</button>
+          </div>
         </form>
 
         <div class="toolbar">
@@ -34,6 +40,13 @@
             <button class="filter" type="button" data-filter="completed">&#x5DF2;&#x5B8C;&#x6210;</button>
           </div>
           <button class="ghost-button" id="clear-completed" type="button">&#x6E05;&#x9664;&#x5DF2;&#x5B8C;&#x6210;</button>
+        </div>
+
+        <div class="backup-actions" aria-label="&#x5907;&#x4EFD;&#x529F;&#x80FD;">
+          <button class="ghost-button" id="export-backup" type="button">&#x5BFC;&#x51FA;&#x5907;&#x4EFD;</button>
+          <label class="ghost-button backup-import-label" for="import-backup">&#x5BFC;&#x5165;&#x5907;&#x4EFD;</label>
+          <input id="import-backup" type="file" accept="application/json,.json" hidden>
+          <button class="ghost-button" id="open-deleted-history" type="button">&#x56DE;&#x6536;&#x7AD9;</button>
         </div>
 
         <div class="summary" id="summary">0 &#x4E2A;&#x4EFB;&#x52A1;</div>
@@ -48,6 +61,7 @@
             <p class="calendar-month" id="calendar-month"></p>
           </div>
           <div class="calendar-nav">
+            <button class="calendar-button calendar-today-button" id="calendar-today" type="button">&#x4ECA;&#x5929;</button>
             <button class="calendar-button" id="calendar-prev" type="button" aria-label="&#x4E0A;&#x4E00;&#x4E2A;&#x6708;">&#x2039;</button>
             <button class="calendar-button" id="calendar-next" type="button" aria-label="&#x4E0B;&#x4E00;&#x4E2A;&#x6708;">&#x203A;</button>
           </div>
@@ -75,10 +89,23 @@
         </div>
         <div class="todo-actions">
           <button class="edit-button" type="button" aria-label="&#x7F16;&#x8F91;&#x4EFB;&#x52A1;">&#x7F16;&#x8F91;</button>
+          <button class="confirm-button" type="button" aria-label="&#x786E;&#x8BA4;&#x7F16;&#x8F91;">&#x786E;&#x8BA4;</button>
+          <button class="cancel-button" type="button" aria-label="&#x53D6;&#x6D88;&#x7F16;&#x8F91;">&#x53D6;&#x6D88;</button>
           <button class="delete-button" type="button" aria-label="&#x5220;&#x9664;&#x4EFB;&#x52A1;">&#x5220;&#x9664;</button>
         </div>
       </li>
     </template>
+
+    <section class="deleted-history panel" id="deleted-history-panel" hidden aria-labelledby="deleted-history-title">
+      <div class="deleted-history-header">
+        <div>
+          <p class="calendar-eyebrow" id="deleted-history-title">回收站</p>
+          <p class="deleted-history-subtitle">这里会保存最近删除的任务，方便临时找回。</p>
+        </div>
+        <button class="calendar-button" id="close-deleted-history" type="button" aria-label="关闭回收站">×</button>
+      </div>
+      <ul class="deleted-history-list" id="deleted-history-list"></ul>
+    </section>
 
     <p class="site-note">
       这是一个公开可访问的静态页面，但待办数据只保存在当前浏览器，不会自动同步到其他设备或其他访客。
